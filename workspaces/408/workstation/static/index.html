@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>408 本地复习工作站（导图 · 原书 · 刷题 · 验算）</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="btnMenu">☰ 目录</button>
+  <div class="brand" id="btnHome" title="回到今日傻瓜式学习台">
+    <span class="logo">408</span>
+    <span class="brand-text">本地复习工作站</span>
+  </div>
+  <div class="search-trigger" id="btnSearch">
+    <span>🔍 搜索知识点 / 讲次 / 题库 / 教材关键词...</span>
+    <kbd>Ctrl K</kbd>
+  </div>
+  <div class="top-spacer"></div>
+  <span class="save-badge" id="saveBadge" title="数据实时落盘至 ./_review_data/">● 已落盘</span>
+  <button class="icon-btn srs-pill" id="btnSrsTop" title="打开艾宾浩斯今日待复习队列">
+    📅 待复习 <b id="dueCountTop">0</b>
+  </button>
+  <button class="icon-btn" id="btnToggleBook" title="打开/关闭右侧双教材原页分屏抽屉">📖 侧边查书</button>
+  <button class="icon-btn" id="btnImport" title="从 JSON 文件导入/恢复复习进度">📂 导入</button>
+  <input type="file" id="fileImport" accept=".json,application/json" style="display:none">
+  <button class="icon-btn" id="btnExportJson" title="导出本地进度与错题 JSON 备份">💾 备份</button>
+  <button class="icon-btn" id="btnExportFeynman" title="导出本周模糊点与错题复盘包">📋 复盘包</button>
+  <button class="icon-btn" id="btnTheme" title="切换浅色/深色模式">🌙</button>
+</header>
+
+<div class="workspace" id="workspace">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main" id="main">
+    <div class="empty">正在加载本地 408 复习工作站数据...</div>
+  </main>
+
+  <!-- Right Split-Screen Textbook Drawer (Wangdao 2027 + Classic Textbooks) -->
+  <aside class="book-drawer" id="bookDrawer">
+    <div class="bd-head">
+      <div class="bd-title-row">
+        <select id="bdBookSel" title="切换教材"></select>
+        <div class="bd-page-ctrl">
+          <button class="pz-btn" id="bdPrev" title="上一页">‹</button>
+          <span class="bd-plbl">书 P</span>
+          <input id="bdPageInput" type="number" min="1" value="1">
+          <button class="pz-btn" id="bdGo">跳页</button>
+          <button class="pz-btn" id="bdNext" title="下一页">›</button>
+        </div>
+        <button class="pz-btn" id="bdClose" title="关闭查书抽屉">✕</button>
+      </div>
+      <div class="bd-search-row">
+        <input id="bdSearchInput" placeholder="在当前教材全文检索关键词（回车跳转）...">
+        <button class="pz-btn" id="bdSearchBtn">搜书</button>
+        <button class="pz-btn" id="bdTextToggle" title="切换原图/纯文本视图">纯文本</button>
+        <button class="pz-btn" id="bdFullBtn" title="全屏缩放看原页">⛶</button>
+      </div>
+      <div class="bd-chips" id="bdSectionChips"></div>
+    </div>
+    <div class="bd-search-hits" id="bdSearchHits" style="display:none"></div>
+    <div class="bd-meta" id="bdMeta">选择章节小节或输入书页码，直接渲染高清原书页面。</div>
+    <div class="bd-body" id="bdBody">
+      <div class="empty">点击任意小节书签或「📖 查原书」加载页面</div>
+    </div>
+  </aside>
+</div>
+
+<!-- Fullscreen Pan/Zoom & Paged Lightbox -->
+<div class="lb" id="lb">
+  <div class="lb-bar">
+    <span class="lb-title" id="lbTitle"></span>
+    <span style="color:#94a3b8" id="lbCnt"></span>
+    <span style="flex:1"></span>
+    <button class="lb-btn" id="lbZoomOut">－</button>
+    <span id="lbZoomPct" style="min-width:44px;text-align:center;font-variant-numeric:tabular-nums">100%</span>
+    <button class="lb-btn" id="lbZoomIn">＋</button>
+    <button class="lb-btn" id="lbFit">适应</button>
+    <button class="lb-btn" id="lbOne">100%</button>
+    <button class="lb-btn" id="lbMarkFuzzy" style="display:none">⚠️ 模糊 (2)</button>
+    <button class="lb-btn" id="lbMarkDone" style="display:none">✅ 已会 (1)</button>
+    <button class="lb-btn" id="lbClose">✕ 关闭 (Esc)</button>
+  </div>
+  <div class="lb-prog"><i id="lbProg"></i></div>
+  <div class="lb-stage" id="lbStage">
+    <button class="lb-nav prev" id="lbPrev">‹</button>
+    <img id="lbImg" alt="" draggable="false">
+    <button class="lb-nav next" id="lbNext">›</button>
+    <div class="lb-hint">滚轮缩放 · 拖拽平移 · 双击复位 · ← → / 空格 翻页 · +/-/0 缩放 · 1 已会 · 2 模糊 · Esc 退出</div>
+  </div>
+</div>
+
+<!-- Global Search Modal -->
+<div class="modal-bg" id="searchModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span>🔍</span>
+      <input id="searchInput" placeholder="搜索导图节点、对比表、考点图、题库、防错卡、易混对与个人笔记（↑↓ 选择，Enter 跳转）...">
+      <button class="icon-btn" id="searchClose">Esc</button>
+    </div>
+    <div class="modal-body" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- Export Review / Feynman Modal -->
+<div class="modal-bg" id="exportModal">
+  <div class="modal">
+    <div class="modal-head">
+      <b>📋 本周模糊点 & 错题复盘包（已保存至 _review_data/feynman_export.md）</b>
+      <span style="flex:1"></span>
+      <button class="icon-btn primary" id="btnCopyExport">复制全部 Markdown</button>
+      <button class="icon-btn" id="exportClose">关闭</button>
+    </div>
+    <div class="modal-body">
+      <textarea id="exportTextarea" class="export-ta" readonly></textarea>
+    </div>
+  </div>
+</div>
+
+<script src="/static/tools.js"></script>
+<script src="/static/daily.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

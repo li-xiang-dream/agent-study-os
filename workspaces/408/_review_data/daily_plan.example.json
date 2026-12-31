@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "date": "2026-01-01",
+  "title": "10 分钟一轮轻量复查 · 示例任务包（计组 1.2 + 2.1）",
+  "focus": "一轮以王道纸书 + 课后选择题为主食；学习台仅作 5–10 分钟轻量复查（严格限于已学小节、0 超纲）。",
+  "aiNote": "这是一份用于首次体验 408 本地复习工作站的示例任务包。日常使用时，将本文件复制为 daily_plan.json，由 Agent 根据你的实际进度和错题自动刷新。",
+  "estMinutes": 10,
+  "reviews": [
+    {
+      "id": "rev-demo-isa",
+      "chId": "co-1",
+      "tag": "王道基础核心 · 1.2",
+      "title": "ISA（指令集体系结构）vs 微体系结构（微架构）",
+      "prompt": "不看书口述：① ISA 规定了哪些对汇编程序员可见的内容？② Cache 大小、流水线级数、MAR/MDR/IR 属于 ISA 还是微架构？",
+      "answer": "① ISA 是软硬件交界面，规定指令格式、操作码、数据类型、寻址方式、通用寄存器等对汇编程序员可见的属性（决定二进制程序能否兼容运行）。② Cache 大小、流水线深度、发射宽度、MAR/MDR/IR 等都属于微架构实现细节，对汇编程序员「透明」（不可见）；同一 ISA 可有多种微架构实现。",
+      "wdBook": "wd_co",
+      "wdPage": 6,
+      "clBook": "classic_co",
+      "clPage": 8,
+      "status": "pending"
+    },
+    {
+      "id": "rev-demo-ext",
+      "chId": "co-2",
+      "tag": "王道基础核心 · 2.1",
+      "title": "C 语言整数扩展（符号扩展 vs 零扩展）与大小端",
+      "prompt": "口述：① 16 位有符号 short (-1 = 0xFFFF) 扩成 32 位 int，和无符号 unsigned short (0xFFFF) 扩成 32 位 unsigned int，高位分别补什么？② 小端模式下低位字节存低地址还是高地址？",
+      "answer": "① 有符号短→长做「符号扩展」（高位全补原符号位 1 → 0xFFFFFFFF）；无符号短→长做「零扩展」（高位全补 0 → 0x0000FFFF）。② 小端模式（x86 采用）：低位字节存低地址，高位字节存高地址。",
+      "wdBook": "wd_co",
+      "wdPage": 26,
+      "clBook": "classic_co",
+      "clPage": 31,
+      "status": "pending"
+    }
+  ],
+  "questionIds": [
+    "co1-03",
+    "co2-02"
+  ],
+  "questionAnswers": {},
+  "extraTasks": [
+    {
+      "id": "ext-demo-1",
+      "text": "完成复查后点击底部「复制今晚战报」贴回聊天框，让 Agent 同步更新状态并生成下一份轻量包",
+      "done": false
+    }
+  ],
+  "userNote": "",
+  "completedAt": null,
+  "history": []
+}

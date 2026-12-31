@@ -1,0 +1,57 @@
+# ==========================================================
+# Agent Study OS · Git 忽略规则
+# 原则：只追踪规则骨架、模板、文档与通用工具代码；
+#       绝不提交敏感凭证、个人数据、大 PDF、OCR 文本库与缓存。
+# ==========================================================
+
+# 1. 敏感凭证与本地密钥（绝不入库）
+**/*cookie*
+**/.secrets/
+*.key
+*.pem
+.env
+.env.*
+
+# 2. 虚拟环境、缓存与构建产物
+**/.venv/
+**/.venv_*/
+**/__pycache__/
+**/*.pyc
+**/node_modules/
+**/.cache/
+**/_tmp/
+**/_pages/
+
+# 3. 个人学习运行数据与临时目录
+workspaces/408/_review_data/state.json
+workspaces/408/_review_data/mistakes.json
+workspaces/408/_review_data/daily_plan.json
+workspaces/408/_review_data/feynman_export.md
+workspaces/一般提问/scratch/
+workspaces/一般提问/archive/
+tools/textbook-ocr/页文本/
+tools/textbook-ocr/logs/
+tools/textbook-ocr/_demo/
+
+# 4. 版权教材与大体积二进制/媒体资源
+*.pdf
+*.xmind
+*.exe
+*.msi
+*.apk
+*.zip
+*.7z
+*.rar
+*.m4a
+*.mp3
+*.mp4
+*.wav
+*.part
+*.ico
+*.psd
+
+# 5. 系统杂项
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
